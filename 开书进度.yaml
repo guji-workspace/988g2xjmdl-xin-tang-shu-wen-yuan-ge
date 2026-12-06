@@ -5,7 +5,7 @@ title: 欽定四庫全書·文淵閣本 新唐書
 ws_repo: guji-workspace/988g2xjmdl-xin-tang-shu-wen-yuan-ge
 project: （待填）
 goal: v0.1
-vols: {total: null, registered: "", pages: null}
+vols: {total: 88, registered: "", pilot: "01,02,12,24,45", pages: 6742}   # 页数为半叶页（体检单口径）；先行册只试跑未登记 R2
 source:
   root: commons            # commons | ia | 其他；云会话连 Commons 429 时见 guji-agent 的 1-新书启动/常见坑
   files: []
