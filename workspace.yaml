@@ -5,3 +5,11 @@ id: 988g2xjmdl
 # glyph_lib:
 #   borrow:
 #     - {from: <借库书 id>, scope: human+auto}
+
+# 字形库：文渊阁整套共用一个 group（用户 11-26 定）。借文渊阁组库 glyphlib-wyg-v1（借法同汉书：不写 pin、不写 scope）。
+# auto_backfill 开书体检与借库首跑阶段关（用户 12-04 口径），首轮人审收口后再按汉书口径打开。
+glyph_lib:
+  auto_backfill: false
+  text_check: report
+  borrow:
+    - {from: glyphlib-wyg-v1}

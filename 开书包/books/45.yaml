@@ -1,0 +1,11 @@
+# 《新唐書》文淵閣本第 45 册：Commons 文淵閣四庫全書 0274冊.djvu 第 211–259 页，一页拆四个半叶。
+id: "45"
+title: 新唐書 第45册
+raw_dir: data_full/45
+raw_pattern: "{page}.png"
+cv_version: "0.10.31"
+corpus: 1          # 新书总号 1 = 底库 b37 + 书库 v1
+dev_set: []   # 登记后按页数填等距页，试跑叠图后再换成各页型典型页
+notes: "先行册候选（2026-12-04 WYG 开书；体检用）。"
+page_kinds:
+  cover: [73]          # 卷末详校官署名＋书签页
