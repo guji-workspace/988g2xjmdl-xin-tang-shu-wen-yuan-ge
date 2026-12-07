@@ -29,8 +29,8 @@ steps:                     # 12-07 账号 B 用读令牌实查中心库（guji d
   1c:                      # 原图与书影
     commons_sha1: {status: done, on: 2026-12-07, note: "0272–0276 五册 sha1 全对"}
     vol_split: {status: partial, note: "全书 88 册划分（12-04 计划）只登记先行册；拆页后窄条：01 有 4 页、02 有 20 页（0272 半分辨率 djvu 页 43/50/55/64/69/73 拆出，~900×1450；djvu 55 还切错成 462 宽），12/24/45 无"}
-    source_register: {status: done, note: "先行册 01/02/12/24/45 页表 r001（12-04 WYG）；12-07 01、02 出 r002：0272 冊半分辨率 djvu 43、50、55、64、69、73 放大约 1.8–1.9 倍、去底色二值化、按版心重拆后换页（01 换 4 页、02 换 20 页；tools/fix_halfres.py、publish_halfres.py）。r002 页面范围旁车没补（换页按旧拆页框算会落到源图外，pagemeta 不认缩放）。其余 83 册未登记；0272 djvu 76、78、79、80 也是半分辨率，落在第 3 册，登记时照此处理"}
-    cos_tier: {status: blocked, note: "12-07 用户已授权，但云端本机没有 COS_* 凭据，没传"}
+    source_register: {status: done, note: "先行册 01/02/12/24/45 页表 r001（12-04 WYG）；12-07 01、02 出 r002：0272 冊半分辨率 djvu 43、50、55、64、69、73 放大约 1.8–1.9 倍、去底色二值化、按版心重拆后换页（01 换 4 页、02 换 20 页；tools/fix_halfres.py、publish_halfres.py）。后又出 r003：换过的页 ops 只留 manual（注明原拆页框与放大倍数），pagemeta 才认（tools/fix_manual_ops.py）。页面范围旁车 12-07 全补：01、02 r003（02 加 --no-detect，0055c 内容出界 1px），12、24、45 r001。其余 83 册未登记；0272 djvu 76、78、79、80 也是半分辨率，落在第 3 册，登记时照此处理"}
+    cos_tier: {status: done, on: 2026-12-07, note: "五册国内书影已传、账 v1：01 r003 44 张、02 r003 42 张、12 r001 47 张、24 r001 47 张、45 r001 49 张，宽 1600，均 34–91 KB。cos-check 线上抽 5 全过；24 是表册，缺省 IoU 线 0.9 下 3 张表页 0.86–0.90（摆位 0.98+ 无误），--iou-min 0.85 抽 15 全过，书配置可考虑写 cos_iou_min: 0.85"}
   1d:                      # 整理本与页钉位
     reference: {status: done, note: "殆知阁整理本（不含新唐書糾謬、釋音）已在中心库"}
     corpus_pins: {status: done, note: "先行册 628/833 页钉位；未钉页＝封面／详校官页与表页（12 册 36 页、24 册 164 页，看图核过）"}
@@ -47,5 +47,5 @@ steps:                     # 12-07 账号 B 用读令牌实查中心库（guji d
     book_text_entry: {status: pending}
 dashboard:
   updated: 2026-12-07
-  next: "1f 冷启动快审（02、12、45 先）；COS 书影等凭据；r002 页面范围旁车"
-  block: "COS 上传缺凭据；产物包上传、标 main 未做（首跑只在沙箱）"
+  next: "1f 冷启动快审（02、12、45 先）；其余 83 册登记"
+  block: "产物包上传、标 main 未做（首跑只在沙箱）"
