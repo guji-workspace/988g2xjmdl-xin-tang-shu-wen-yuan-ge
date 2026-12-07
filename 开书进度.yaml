@@ -16,36 +16,36 @@ source:
 reference: {source: "殆知阁 daizhige", file: corpus/xtang_wyg_daizhige.txt, line_is_column: true, reference_trust: null, accuracy: "未测", decided_by: WYG, on: 2026-12-04}
 pins: {cv: "0.10.31", groups: "wenyuange@7", corpus: "b37+书库v1", code: null}
 glyph_borrow: [glyphlib-wyg-v1]
-approvals: {开书: "Sheldon 2026-12-04：二十四史除汉书外全开书，只做到体检（12-04 已建仓、db init、先行册页表登记、db push 本书）", 推进_1207: "Sheldon 2026-12-07：后二十史尽量推进开书；推中心库、R2 登记、COS、产物包上传、标 main 仍未授权"}
+approvals: {推库_R2_COS_1207: "Sheldon 2026-12-07 08:29 UTC：各组推中心库、登记 R2、传 COS 全都同意；guji-workspace 书仓 PR 与 guji-agent PR 直接合", 开书: "Sheldon 2026-12-04：二十四史除汉书外全开书，只做到体检（12-04 已建仓、db init、先行册页表登记、db push 本书）", 推进_1207: "Sheldon 2026-12-07：后二十史尽量推进开书；推中心库、R2 登记、COS、产物包上传、标 main 仍未授权"}
 steps:                     # 12-07 账号 B 用读令牌实查中心库（guji db pull、guji source list）后按实查改
   1a:                      # 元数据
     book_index: {status: done, note: "Book/Work 已齐（书目总表）；新唐书只挂 Commons 一个原图资源"}
     version_choice: {status: done, note: "文渊阁本只此一套 Commons 扫描"}
   1b:                      # 开仓
     ws_repo: {status: done, on: 2026-12-04, note: "guji start new 生成初始文件"}
-    db_init: {status: done, on: 2026-12-04, note: "中心库已有工作区 988g2xjmdl（books 01/02/12/24/45、book_defaults、整理本、页钉位、layout_slots；12-07 实查）。中心库 workspace.yaml 没有 glyph_lib 借库段，本仓 12-07 补了，推库要用户点头"}
+    db_init: {status: done, on: 2026-12-04, note: "中心库已有工作区 988g2xjmdl（books 01/02/12/24/45、book_defaults、整理本、页钉位、layout_slots；12-07 实查）。12-07 已把本仓 workspace.yaml 借库段与 5 册 page_kinds 推进中心库（rev 2193855，只 update 无删除）"}
     code_k1: {status: skipped, note: "先用组层 wenyuange@7"}
     jobs_registry: {status: pending, note: "WS_REPOS 登记或每张单带 --ws-repo；仓里已有 .central.json"}
   1c:                      # 原图与书影
     commons_sha1: {status: done, on: 2026-12-07, note: "0272–0276 五册 sha1 全对"}
     vol_split: {status: partial, note: "全书 88 册划分（12-04 计划）只登记先行册；拆页后窄条：01 有 4 页、02 有 20 页（0272 半分辨率 djvu 页 43/50/55/64/69/73 拆出，~900×1450；djvu 55 还切错成 462 宽），12/24/45 无"}
-    source_register: {status: done, note: "先行册 01/02/12/24/45 页表 r001（12-04 WYG）；其余 83 册未登记"}
-    cos_tier: {status: pending, note: "对外上传未授权"}
+    source_register: {status: done, note: "先行册 01/02/12/24/45 页表 r001（12-04 WYG）；12-07 01、02 出 r002：0272 冊半分辨率 djvu 43、50、55、64、69、73 放大约 1.8–1.9 倍、去底色二值化、按版心重拆后换页（01 换 4 页、02 换 20 页；tools/fix_halfres.py、publish_halfres.py）。r002 页面范围旁车没补（换页按旧拆页框算会落到源图外，pagemeta 不认缩放）。其余 83 册未登记；0272 djvu 76、78、79、80 也是半分辨率，落在第 3 册，登记时照此处理"}
+    cos_tier: {status: blocked, note: "12-07 用户已授权，但云端本机没有 COS_* 凭据，没传"}
   1d:                      # 整理本与页钉位
     reference: {status: done, note: "殆知阁整理本（不含新唐書糾謬、釋音）已在中心库"}
     corpus_pins: {status: done, note: "先行册 628/833 页钉位；未钉页＝封面／详校官页与表页（12 册 36 页、24 册 164 页，看图核过）"}
   1e:                      # 版式与参数
     layout: {status: pending, file: layout_profile.yaml, note: "仍是空模板"}
-    page_kinds: {status: draft, file: 开书包/books/, note: "12-07 看图声明：01 cover[1]+roster[3-155]；02 cover[1]；12 cover[1]+table 8 段；24 cover[77]+table 3-70,80-121,128-181；45 cover[73]。只写在沙箱与 开书包/，中心库 books/*.yaml 未改"}
+    page_kinds: {status: done, file: 开书包/books/, note: "12-07 看图声明并推进中心库：01 cover[1]+roster[3-155]；02 cover[1]；12 cover[1]+table 62 页（含参校本有转写的历表页 26 页；半表半文页 17、30、79、90、147、150、164 仍按正文）；24 cover[77]+table 3-70,80-121,128-181；45 cover[73]"}
     row_layout: {status: pending}
     checkup: {status: done, file: 经验/实验记录/2026-12-04-开书体检单.md, target_pending_rate: "0.3%（Sheldon 12-04 定）"}
   1f:                      # 先行册试跑与冷启动
     borrow_run: {status: done, on: 2026-12-07, sandbox: true, note: "本机沙箱整册跑 guji_default --no-pack（cv 0.10.31 检出、借 glyphlib-wyg-v1 14743 例、auto_backfill 关），产物未存包；见体检单第十一节",
-                 admit: {"01": 0.872, "02": 0.975, "12": 0.869, "24": 0.752, "45": 0.994}, pending: {"01": 1148, "02": 345, "12": 2894, "24": 290, "45": 178},
-                 exit_ok: ["02", "45"], exit_fail: {"01": "目录页 roster", "12": "已钉位的历表页 33 页放行两三成，纯正文页 96.9%", "24": "表册，剩 17 页里 4 页表头低"}}
+                 admit: {"01": 0.868, "02": 0.966, "12": 0.955, "24": 0.752, "45": 0.994}, pending: {"01": 1196, "02": 554, "12": 852, "24": 290, "45": 178},   # 01、02 为 r002 重跑数，12 为补表页声明后重跑数
+                 exit_ok: ["02", "12", "45"], exit_fail: {"01": "目录页 roster", "24": "表册，剩 17 页里 4 页表头低"}}
     glyph_review: {status: pending}
     book_text_entry: {status: pending}
 dashboard:
   updated: 2026-12-07
-  next: "12 册历表页补 page_kinds.table 后重跑；用户点头后：推本仓 workspace.yaml 借库段与 开书包/books 页型声明进中心库；0272 半分辨率页重拆（放大或单独参数）出 r002"
-  block: "推中心库、R2 重登记（半分辨率页）、COS 上传、产物包上传、标 main 均未授权（任务书第四节）"
+  next: "1f 冷启动快审（02、12、45 先）；COS 书影等凭据；r002 页面范围旁车"
+  block: "COS 上传缺凭据；产物包上传、标 main 未做（首跑只在沙箱）"
