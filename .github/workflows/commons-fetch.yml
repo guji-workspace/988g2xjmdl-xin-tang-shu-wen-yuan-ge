@@ -1,9 +1,7 @@
 name: commons-fetch
 # 云端会话访问 Commons 会 429，借 GitHub runner 下载原图，核 sha1，每册一个 artifact（保留 2 天）。
-# 改自汉书仓同名 workflow；push 本文件即跑一次（分支上也能跑），也可手动 dispatch。
+# 改自汉书仓同名 workflow；只手动 dispatch（12-07 首次未用上：复用了 cv 仓 run 47299572671 的 artifact，sha1 核过）。
 on:
-  push:
-    paths: ['.github/workflows/commons-fetch.yml']
   workflow_dispatch:
     inputs:
       vols:
