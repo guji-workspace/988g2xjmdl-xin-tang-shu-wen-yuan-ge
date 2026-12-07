@@ -1,0 +1,49 @@
+name: commons-fetch
+# 云端会话访问 Commons 会 429，借 GitHub runner 下载原图，核 sha1，每册一个 artifact（保留 2 天）。
+# 改自汉书仓同名 workflow；push 本文件即跑一次（分支上也能跑），也可手动 dispatch。
+on:
+  push:
+    paths: ['.github/workflows/commons-fetch.yml']
+  workflow_dispatch:
+    inputs:
+      vols:
+        description: "册号，逗号分隔"
+        default: "0272,0273,0274,0275,0276"
+env:
+  VOLS: ${{ inputs.vols || '0272,0273,0274,0275,0276' }}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        vol: ['0272', '0273', '0274', '0275', '0276']
+    steps:
+      - run: sudo apt-get update -q && sudo apt-get install -y -q djvulibre-bin
+      - name: download
+        run: |
+          v=${{ matrix.vol }}
+          echo ",$VOLS," | grep -q ",$v," || { echo skip; mkdir -p out; exit 0; }
+          mkdir -p out
+          name="文淵閣四庫全書_${v}冊.djvu"
+          enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$name")
+          UA="xin-tang-shu-wyg-fetch/1.0 (https://github.com/guji-workspace)"
+          curl -s -A "$UA" "https://commons.wikimedia.org/w/api.php?action=query&titles=File:${enc}&prop=imageinfo&iiprop=url|sha1|size|timestamp&format=json" > out/info.json
+          url=$(python3 -c "import sys,json;d=json.load(open('out/info.json'));print(list(d['query']['pages'].values())[0]['imageinfo'][0]['url'])")
+          sha1=$(python3 -c "import sys,json;d=json.load(open('out/info.json'));print(list(d['query']['pages'].values())[0]['imageinfo'][0]['sha1'])")
+          echo "$v $url $sha1"
+          for i in 1 2 3 4 5 6; do
+            curl -sS -fL -A "$UA" -o "out/${name}" "$url" && break
+            sleep $((i*30))
+          done
+          got=$(sha1sum "out/${name}" | cut -d' ' -f1)
+          djvused "out/${name}" -e n > out/pages.txt
+          echo "$v sha1 want=$sha1 got=$got pages=$(cat out/pages.txt)" | tee out/report.txt
+          [ "$got" = "$sha1" ] || { echo "sha1 不一致"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: commons-${{ matrix.vol }}
+          path: out/
+          retention-days: 2
+          compression-level: 0
