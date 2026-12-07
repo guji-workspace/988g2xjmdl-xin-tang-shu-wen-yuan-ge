@@ -12,7 +12,7 @@ source:
   pages: []
   chosen_by:
   chosen_on:
-  note: "12-07 复用 open-guji/open-guji-cv run 47299572671 的 artifact（保留到 12-11），五册 sha1 对 Commons 核过；本仓 .github/workflows/commons-fetch.yml 备用（只手动 dispatch）。0272 有 12 个 djvu 页是半分辨率扫描（约 2000×3000），拆出 ~900×1450 窄条，见 dashboard.block"
+  note: "12-07 复用 open-guji/open-guji-cv run 47299572671 的 artifact（保留到 12-11），五册 sha1 对 Commons 核过；本仓 .github/workflows/commons-fetch.yml 备用（只手动 dispatch）。0272 有 10 个 djvu 页（43、50、55、64、69、73、76、78、79、80）是半分辨率扫描（约 2000×3000），拆出 ~900×1450 窄条，见 dashboard.block"
 reference: {source: "殆知阁 daizhige", file: corpus/xtang_wyg_daizhige.txt, line_is_column: true, reference_trust: null, accuracy: "未测", decided_by: WYG, on: 2026-12-04}
 pins: {cv: "0.10.31", groups: "wenyuange@7", corpus: "b37+书库v1", code: null}
 glyph_borrow: [glyphlib-wyg-v1]
@@ -40,10 +40,12 @@ steps:                     # 12-07 账号 B 用读令牌实查中心库（guji d
     row_layout: {status: pending}
     checkup: {status: done, file: 经验/实验记录/2026-12-04-开书体检单.md, target_pending_rate: "0.3%（Sheldon 12-04 定）"}
   1f:                      # 先行册试跑与冷启动
-    borrow_run: {status: running, on: 2026-12-07, note: "本机沙箱整册跑 guji_default --no-pack（cv 0.10.31 检出、借 glyphlib-wyg-v1 14743 例、auto_backfill 关），数字见体检单「借库首跑」"}
+    borrow_run: {status: done, on: 2026-12-07, sandbox: true, note: "本机沙箱整册跑 guji_default --no-pack（cv 0.10.31 检出、借 glyphlib-wyg-v1 14743 例、auto_backfill 关），产物未存包；见体检单第十一节",
+                 admit: {"01": 0.872, "02": 0.975, "12": 0.869, "24": 0.752, "45": 0.994}, pending: {"01": 1148, "02": 345, "12": 2894, "24": 290, "45": 178},
+                 exit_ok: ["02", "45"], exit_fail: {"01": "目录页 roster", "12": "已钉位的历表页 33 页放行两三成，纯正文页 96.9%", "24": "表册，剩 17 页里 4 页表头低"}}
     glyph_review: {status: pending}
     book_text_entry: {status: pending}
 dashboard:
   updated: 2026-12-07
-  next: "用户点头后：推本仓 workspace.yaml 借库段与 开书包/books 页型声明进中心库；0272 半分辨率页重拆（放大或单独参数）出 r002"
+  next: "12 册历表页补 page_kinds.table 后重跑；用户点头后：推本仓 workspace.yaml 借库段与 开书包/books 页型声明进中心库；0272 半分辨率页重拆（放大或单独参数）出 r002"
   block: "推中心库、R2 重登记（半分辨率页）、COS 上传、产物包上传、标 main 均未授权（任务书第四节）"
