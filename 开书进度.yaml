@@ -46,6 +46,7 @@ steps:                     # 12-07 账号 B 用读令牌实查中心库（guji d
     glyph_review: {status: pending}
     book_text_entry: {status: pending}
 dashboard:
+  policy: "第二步全自动接力（Sheldon 12-07 契约）：G1 后 正式跑→推包→标 main→出首批快审页，不再等用户点头；标 main 是默认操作；上站（G2）才问"
   updated: 2026-12-07
   next: "1f 冷启动快审（02、12、45 先）；其余 83 册登记"
   block: "产物包上传、标 main 未做（首跑只在沙箱）"
