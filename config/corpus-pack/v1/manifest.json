@@ -1,0 +1,20 @@
+{
+ "corpus_version": 1,
+ "created": "2026-12-04",
+ "built_with": {
+  "cv_version": "0.10.31",
+  "cv_commit": ""
+ },
+ "note": "",
+ "base": 37,
+ "items": [
+  {
+   "group": "reference",
+   "root": "ws",
+   "path": "corpus/xtang_wyg_daizhige.txt",
+   "size": 5781002,
+   "sha256": "e62a066bf62ed36666e6f9e4fd6167eb1c0c832382dfb644b6f144cb751f3cff",
+   "store": "r2"
+  }
+ ]
+}

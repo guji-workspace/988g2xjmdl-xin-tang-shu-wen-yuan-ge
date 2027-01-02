@@ -1,0 +1,1 @@
+{"book": "12", "step": "column_geometry", "pages": [33, 147, 161, 169, 179], "set": {"col_kind_relax": true}, "why": "cv0.11.32 起 col_kind_relax 缺省关；按工作区配置实测这 5 页需放宽（CV1 12-20）"}

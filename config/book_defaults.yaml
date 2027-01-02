@@ -1,0 +1,29 @@
+# 《新唐書》文淵閣四庫全書本：全部册共用。半叶八行、每行 21 字（殆知阁 geom：cap 21、ncol 8），大字正文夹双行小注。
+book_id: 988g2xjmdl
+book_title: 新唐書（欽定四庫全書文淵閣本）
+volume_width: 2          # 全书 88 册
+edition: keben
+expected_cols: 8
+chars_per_line: 21
+ink: {}                   # 开新书缺省二值（用户 11-17 定）
+src_w: 1600               # 国内书影宽（文渊阁整套 1600，用户 11-26 定）；跑管线用全分辨率原图
+cos_iou_min: 0.87         # 小注密，1600 宽 IoU 会掉到 0.88 上下（汉书实测），摆位分为准
+groups: {config: wenyuange@11, glyph: [wyg]}
+references:
+  - file: xtang_wyg_daizhige.txt
+    quality: best
+    label: 殆知阁文渊阁光盘版（0272、0273、0274、0275、0276，不含附书）
+    line_is_column: true
+    form: column
+params:
+  border_detect_gate:
+    grid_width_tol: 0.2     # 汉书 CV1/CV0 同款：空栏页最右栏连书名钤记比中位栏宽，默认 ±15% 会被当封面
+  align_ref:
+    page_pins: page_pins.jsonl
+  cell_shrink:
+    inner_frame_cross_stop: true
+  row_segment:
+    layout_prior: corpus/daizhige/layout_slots.jsonl
+    roster_title_anchor: 唐書
+    roster_ref_corpus: daizhige
+    roster_ref_pins: page_pins.jsonl

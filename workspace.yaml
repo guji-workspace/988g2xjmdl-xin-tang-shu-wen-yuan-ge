@@ -13,3 +13,4 @@ glyph_lib:
   text_check: report
   borrow:
     - {from: glyphlib-wyg-v1}
+storage: git   # 书仓为真源（12-31）；去掉这行回 D1 模式
